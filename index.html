@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Safe URL Awareness Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <img src="img/nextgencampus_logo3.png" alt="NextGen Campus Logo" class="logo">
+        <h1 class="main-title">🔐 Safe & Unsafe URL Awareness Lab</h1>
+        <p class="subtitle">Analyze URLs like a cybersecurity analyst</p>
+    </header>
+
+    <div class="top-bar">
+        <div class="score-box">
+            <span class="score-label">🏆 Score:</span>
+            <span id="score">0</span>
+        </div>
+
+        <div class="level-box">
+            <label for="level">🎯 Level:</label>
+            <select id="level">
+                <option value="1">Level 1 – Easy</option>
+                <option value="2">Level 2 – Medium</option>
+                <option value="3">Level 3 – Hard</option>
+            </select>
+        </div>
+
+        <button id="resetGame" class="btn-reset">Reset Scores</button>
+    </div>
+
+    <div class="leaderboard">
+        <h3>🏆 Leaderboard</h3>
+        <ol id="leaderboardList"></ol>
+    </div>
+
+
+    <div class="url-list" id="urlList"></div>
+
+    <!-- Guess Modal -->
+    <div id="guessModal" class="modal">
+        <div class="modal-content guess-box">
+            <h2>🔍 Analyze This URL</h2>
+            <p class="question">Do you think this website is safe?</p>
+
+            <div class="guess-buttons">
+                <button class="btn-safe" onclick="makeGuess('safe')">✅ SAFE</button>
+                <button class="btn-unsafe" onclick="makeGuess('unsafe')">⚠️ UNSAFE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content result-box">
+            <span class="close" onclick="closeResult()">×</span>
+
+            <h2 id="resultTitle">Result</h2>
+
+            <div class="result-url">
+                <p>URL:</p>
+                <p id="urlDisplay"></p>
+            </div>
+
+            <div class="result-info">
+                <p><strong>Unsafe Type:</strong> <span id="urlType"></span></p>
+                <p id="urlReason"></p>
+                <p id="urlExplain" style="margin-top:10px;margin-bottom:20px;font-style:italic;"></p>
+            </div>
+
+            <a id="learnMore" target="_blank" class="btn-learn">Learn More</a>
+        </div>
+    </div>
+
+
+    <script>
+        const urls = [
+            /* ---------- LEVEL 1 ---------- */
+{
+    url: "https://www.google.com",
+    status: "safe",
+    type: "Legitimate Website",
+    reason: "Official Google domain using HTTPS.",
+    highlight: "",
+    highlightReason: "",
+    level: 1,
+    learn: ""
+},
+{
+    url: "http://free-mobile-reload-now.com",
+    status: "unsafe",
+    type: "Scam Website",
+    reason: "Promises free rewards and uses HTTP.",
+    highlight: "free-mobile-reload-now.com",
+    highlightReason: "The domain free-mobile-reload-now.com is suspicious and promises free rewards, which is a common scam tactic.",
+    level: 1,
+    learn: "learn/scam.html"
+},
+{
+    url: "https://www.facebook.com",
+    status: "safe",
+    type: "Legitimate Website",
+    reason: "Official Facebook domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 1,
+    learn: ""
+},
+{
+    url: "http://win-iphone-today.xyz",
+    status: "unsafe",
+    type: "Scam / Too Good To Be True",
+    reason: "Unrealistic prize offer and suspicious TLD.",
+    highlight: "win-iphone-today.xyz",
+    highlightReason: "The domain win-iphone-today.xyz offers unrealistic prizes, which is a common scam indicator.",
+    level: 1,
+    learn: "learn/scam.html"
+},
+{
+    url: "https://www.cbsl.gov.lk",
+    status: "safe",
+    type: "Government Website",
+    reason: "Official Sri Lankan government site.",
+    highlight: "",
+    highlightReason: "",
+    level: 1,
+    learn: ""
+},
+{
+    url: "http://secure-login-now.info",
+    status: "unsafe",
+    type: "Generic Scam",
+    reason: "Generic security terms with no real brand.",
+    highlight: "secure-login-now.info",
+    highlightReason: "The domain secure-login-now.info uses generic security terms and is not associated with any real company — likely a scam.",
+    level: 1,
+    learn: "learn/scam.html"
+},
+{
+    url: "https://www.youtube.com",
+    status: "safe",
+    type: "Legitimate Website",
+    reason: "Official YouTube domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 1,
+    learn: ""
+},
+{
+    url: "http://free-netflix-premium.ru",
+    status: "unsafe",
+    type: "Scam Website",
+    reason: "Free premium offer and foreign TLD.",
+    highlight: "free-netflix-premium.ru",
+    highlightReason: "The domain free-netflix-premium.ru promises free services and uses a foreign TLD, which is a scam indicator.",
+    level: 1,
+    learn: "learn/scam.html"
+},
+{
+    url: "https://www.wikipedia.org",
+    status: "safe",
+    type: "Legitimate Website",
+    reason: "Trusted open encyclopedia.",
+    highlight: "",
+    highlightReason: "",
+    level: 1,
+    learn: ""
+},
+{
+    url: "http://free-wifi-login.com",
+    status: "unsafe",
+    type: "HTTP (No Encryption)",
+    reason: "Uses HTTP. Data can be intercepted on public networks.",
+    highlight: "http://",
+    highlightReason: "This URL uses HTTP, which means data sent to this website is not encrypted and could be intercepted on public networks.",
+    level: 1,
+    learn: "learn/http.html"
+},
+{
+    url: "http://bonus-airtime-now.xyz",
+    status: "unsafe",
+    type: "Scam Website",
+    reason: "Bonus claims with suspicious domain.",
+    highlight: "bonus-airtime-now.xyz",
+    highlightReason: "The domain bonus-airtime-now.xyz offers bonuses and is not trustworthy, which is a common scam sign.",
+    level: 1,
+    learn: "learn/scam.html"
+},
+
+/* ---------- LEVEL 2 ---------- */
+{
+    url: "https://accounts.google.com.security-alert.net",
+    status: "unsafe",
+    type: "Malicious Subdomain",
+    reason: "Google appears in subdomain; real domain is security-alert.net.",
+    highlight: "security-alert.net",
+    highlightReason: "The real domain is security-alert.net and accounts.google.com is a fake subdomain designed to trick users — phishing attempt.",
+    level: 2,
+    learn: "learn/subdomain.html"
+},
+{
+    url: "https://mail.google.com",
+    status: "safe",
+    type: "Legitimate Subdomain",
+    reason: "mail.google.com is a valid Google subdomain.",
+    highlight: "",
+    highlightReason: "",
+    level: 2,
+    learn: ""
+},
+{
+    url: "https://login.facebook.com.verify-info.org",
+    status: "unsafe",
+    type: "Phishing Subdomain",
+    reason: "Facebook appears before the real domain verify-info.org.",
+    highlight: "verify-info.org",
+    highlightReason: "The real domain is verify-info.org. And login.facebook.com is fake, intended to steal login info.",
+    level: 2,
+    learn: "learn/subdomain.html"
+},
+{
+    url: "https://www.amazon.com",
+    status: "safe",
+    type: "Legitimate Website",
+    reason: "Official Amazon domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 2,
+    learn: ""
+},
+{
+    url: "http://accounts.google.com",
+    status: "unsafe",
+    type: "HTTP on Sensitive Website",
+    reason: "Google login pages never use HTTP.",
+    highlight: "http://",
+    highlightReason: "The URL uses HTTP instead of HTTPS, meaning data sent could be intercepted. Sensitive login pages should always use HTTPS.",
+    level: 2,
+    learn: "learn/http.html"
+},
+{
+    url: "https://secure.bankofceylon.lk",
+    status: "safe",
+    type: "Legitimate Bank Subdomain",
+    reason: "Valid subdomain under bankofceylon.lk.",
+    highlight: "",
+    highlightReason: "",
+    level: 2,
+    learn: ""
+},
+{
+    url: "https://bankofceylon.lk.login-alert.com",
+    status: "unsafe",
+    type: "Phishing Website",
+    reason: "Real domain is login-alert.com, not bankofceylon.lk.",
+    highlight: "login-alert.com",
+    highlightReason: "The real domain is login-alert.com. The bankofceylon.lk part is fake to mislead users — classic phishing attempt.",
+    level: 2,
+    learn: "learn/subdomain.html"
+},
+{
+    url: "https://www.netflix.com",
+    status: "safe",
+    type: "Legitimate Website",
+    reason: "Official Netflix domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 2,
+    learn: ""
+},
+{
+    url: "https://netflix.com.login-security.info",
+    status: "unsafe",
+    type: "Brand Impersonation",
+    reason: "Netflix is fake here; real domain is login-security.info.",
+    highlight: "login-security.info",
+    highlightReason: "The real domain is login-security.info. netflix.com is just added in front to trick users into thinking it’s legitimate — phishing site.",
+    level: 2,
+    learn: "learn/phishing.html"
+},
+{
+    url: "https://results.exams.gov.lk",
+    status: "safe",
+    type: "Government Subdomain",
+    reason: "Valid government education domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 2,
+    learn: ""
+},
+{
+    url: "https://results.exams.gov.lk.verify-update.net",
+    status: "unsafe",
+    type: "Fake Exam Result Site",
+    reason: "Real domain is verify-update.net.",
+    highlight: "verify-update.net",
+    highlightReason: "The real domain is verify-update.net. And results.exams.gov.lk is fake and meant to trick students into thinking it’s official.",
+    level: 2,
+    learn: "learn/subdomain.html"
+},
+
+/* ---------- LEVEL 3 ---------- */
+{
+    url: "https://login.paypal.com.verify-user.info",
+    status: "unsafe",
+    type: "Advanced Phishing",
+    reason: "PayPal appears in subdomain; real domain is verify-user.info.",
+    highlight: "verify-user.info",
+    highlightReason: "The real domain is verify-user.info. And login.paypal.com is fake and placed before it to trick users into thinking it is PayPal.",
+    level: 3,
+    learn: "learn/phishing.html"
+},
+{
+    url: "https://www.paypal.com",
+    status: "safe",
+    type: "Legitimate Website",
+    reason: "Official PayPal domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 3,
+    learn: ""
+},
+{
+    url: "http://login.bank.com.verify-user.info",
+    status: "unsafe",
+    type: "HTTP + Phishing",
+    reason: "HTTP combined with fake domain increases risk.",
+    highlight: "http://",
+    highlightReason: "The site uses HTTP instead of HTTPS, meaning data is not encrypted. Combined with a fake domain, this is extremely dangerous.",
+    level: 3,
+    learn: "learn/http.html"
+},
+{
+    url: "https://secure-login.microsoft.com",
+    status: "safe",
+    type: "Legitimate Microsoft Subdomain",
+    reason: "Valid Microsoft domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 3,
+    learn: ""
+},
+{
+    url: "https://microsoft.com.secure-login.co",
+    status: "unsafe",
+    type: "Typosquatting / Brand Abuse",
+    reason: "Microsoft appears in subdomain, not the real domain.",
+    highlight: "secure-login.co",
+    highlightReason: "The real domain is secure-login.co. And microsoft.com is only added before it to confuse users — this is brand impersonation.",
+    level: 3,
+    learn: "learn/phishing.html"
+},
+{
+    url: "https://accounts.google.com",
+    status: "safe",
+    type: "Legitimate Login Page",
+    reason: "Valid Google account login.",
+    highlight: "",
+    highlightReason: "",
+    level: 3,
+    learn: ""
+},
+{
+    url: "https://accounts.google.com.verify-session.io",
+    status: "unsafe",
+    type: "Session Hijack Phishing",
+    reason: "verify-session.io is the real domain.",
+    highlight: "verify-session.io",
+    highlightReason: "The real domain is verify-session.io. Attackers try to steal login sessions by making the URL look like Google.",
+    level: 3,
+    learn: "learn/phishing.html"
+},
+{
+    url: "https://secure-update.apple.com",
+    status: "safe",
+    type: "Legitimate Apple Subdomain",
+    reason: "Official Apple update domain.",
+    highlight: "",
+    highlightReason: "",
+    level: 3,
+    learn: ""
+},
+{
+    url: "https://apple.com.secure-update.cc",
+    status: "unsafe",
+    type: "Brand Impersonation",
+    reason: "Apple is not the real domain.",
+    highlight: "secure-update.cc",
+    highlightReason: "The real domain is secure-update.cc. And apple.com is fake here and used only to mislead users.",
+    level: 3,
+    learn: "learn/phishing.html"
+},
+{
+    url: "https://login.bankofceylon.lk",
+    status: "safe",
+    type: "Legitimate Banking Subdomain",
+    reason: "Valid BOC banking login.",
+    highlight: "",
+    highlightReason: "",
+    level: 3,
+    learn: ""
+},
+{
+    url: "https://bankofceylon.lk.verify-login.org",
+    status: "unsafe",
+    type: "Banking Phishing",
+    reason: "verify-login.org is the real domain.",
+    highlight: "verify-login.org",
+    highlightReason: "The real domain is verify-login.org. The bank name is added before it to trick users into entering credentials.",
+    level: 3,
+    learn: "learn/phishing.html"
+}
+        ];
+
+        const container = document.getElementById("urlList");
+
+        urls.forEach(u => {
+            const div = document.createElement("div");
+            div.className = "url-item";
+            div.style.display = "none";
+
+            div.dataset.url = u.url;
+            div.dataset.status = u.status;
+            div.dataset.type = u.type;
+            div.dataset.reason = u.reason;
+            div.dataset.highlight = u.highlight;
+            div.dataset.highlightReason = u.highlightReason;
+            div.dataset.level = u.level;
+            div.dataset.learn = u.learn;
+
+            div.textContent = u.url;
+            container.appendChild(div);
+        });
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

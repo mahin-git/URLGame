@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🔓 HTTP / No Encryption</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            font-size: 17px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #d9534f;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #5a5a5a;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "⚠️";
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #d9534f;
+        }
+
+        .rule {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px 20px;
+            border-left: 6px solid #ffeeba;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 25px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #0056b3;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 15px 20px;
+            border-left: 6px solid #bee5eb;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🔓 HTTP (No Encryption)</h1>
+
+        <h2>1️⃣ What is HTTP?</h2>
+        <p>
+            HTTP (Hypertext Transfer Protocol) is a protocol used by websites to send data between your browser and the server.
+            <strong>HTTP websites do not encrypt data</strong>, which means anyone monitoring the connection can see the information being sent.
+        </p>
+
+        <div class="tip">
+            <strong>Tip:</strong> Always look for HTTPS in the URL. The "S" stands for <strong>Secure</strong>.
+        </div>
+
+        <h2>2️⃣ Why is it unsafe?</h2>
+        <ul>
+            <li>Passwords and personal data can be intercepted by attackers.</li>
+            <li>Data can be modified or injected with malicious content.</li>
+            <li>Session hijacking is easier on HTTP websites.</li>
+        </ul>
+
+        <h2>3️⃣ How to identify an HTTP website?</h2>
+        <ul>
+            <li>No lock icon in the browser's address bar.</li>
+            <li>URL starts with <code>http://</code> instead of <code>https://</code>.</li>
+            <li>Modern browsers may show "Not Secure" warnings in the address bar.</li>
+        </ul>
+
+        <h2>4️⃣ Best Practices</h2>
+        <ul>
+            <li>Never enter passwords or sensitive information on HTTP sites.</li>
+            <li>Use password managers to avoid entering credentials on unsafe sites.</li>
+            <li>Prefer websites that implement HTTPS with valid SSL certificates.</li>
+            <li>Check for small details in the URL that indicate phishing attempts.</li>
+        </ul>
+
+        <p class="rule">
+            <strong>Golden Rule:</strong> Never enter sensitive information on HTTP websites!
+        </p>
+
+        <a class="back-link" href="../index.html">⬅ Back to Lab</a>
+    </div>
+
+</body>
+</html>

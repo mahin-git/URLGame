@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Malicious Subdomains Explained</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        body {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            font-family: "Segoe UI", sans-serif;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #17a2b8;
+            margin-bottom: 10px;
+            
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .card {
+            background: #fdfdfd;
+            border-left: 6px solid #17a2b8;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        .example {
+            background: #e9f7fa;
+            border: 1px solid #bce8f1;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        .danger {
+            background: #fdecea;
+            border-left: 6px solid #f57f24dd;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .rule {
+            background: #e8f6ef;
+            border-left: 6px solid #28a745;
+            padding: 18px;
+            font-size: 1.1em;
+            border-radius: 8px;
+        }
+
+        .highlight {
+            color: #000000ff;
+            font-weight: bold;
+        }
+
+        a.back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌐 Malicious Subdomains</h1>
+<p class="subtitle">How attackers trick you using fake website addresses</p>
+
+<div class="card">
+    <h2>1️⃣ What Is a Malicious Subdomain?</h2>
+    <p>
+        A <strong>malicious subdomain</strong> is a trick where attackers place
+        <strong>trusted brand names</strong> (like Google, Facebook, PayPal)
+        at the beginning of a URL to make it look safe.
+    </p>
+    <p>
+        The dangerous part is that the <strong>real website is controlled by the attacker</strong>,
+        not the trusted company.
+    </p>
+</div>
+
+<div class="card">
+    <h2>2️⃣ Why Is This So Dangerous?</h2>
+    <ul>
+        <li>Your brain recognizes the trusted name and relaxes</li>
+        <li>You may enter passwords without checking carefully</li>
+        <li>Login details can be stolen instantly</li>
+        <li>Attackers can take control of your real accounts</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>3️⃣ How the Trick Works 🧠</h2>
+    <p>
+        Websites are read by browsers from <strong>right to left</strong>.
+        Everything before the real domain is just a label.
+    </p>
+
+    <div class="example">
+        ❌ https://<span class="highlight">google.com</span>.secure-login.fake-site.net
+        <br><br>
+        ✔ Real domain: <span class="highlight">microsoft.net</span>
+    </div>
+
+    <p>
+        Even though <strong>google.com</strong> appears in the URL,
+        it is only a subdomain — not the real website.
+    </p>
+</div>
+
+<div class="card">
+    <h2>4️⃣ How to Identify a Malicious Subdomain 🔍</h2>
+    <ul>
+        <li>Always look at the <strong>last two parts</strong> of the domain</li>
+        <li>Ignore everything before the real domain</li>
+        <li>Trusted brands NEVER appear in the middle of URLs</li>
+        <li>Be extra careful with long and confusing URLs</li>
+    </ul>
+</div>
+
+<div class="danger">
+    <strong>⚠ Common Mistake:</strong><br>
+    People read URLs from left to right like a sentence.
+    Attackers depend on this mistake.
+</div>
+
+<p class="rule">
+    ⭐ <strong>Golden Rule:</strong><br>
+    Always read website addresses from <strong>right to left</strong>.
+    The real domain is at the end.
+</p>
+
+<a class="back" href="../index.html">⬅ Back to Lab</a>
+
+</body>
+</html>
